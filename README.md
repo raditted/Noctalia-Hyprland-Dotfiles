@@ -38,4 +38,8 @@ cp ~/dotfiles/bat/config ~/.config/bat/
 mkdir -p ~/.config/cava ~/.config/btop
 cp -r ~/dotfiles/cava/* ~/.config/cava/ 2>/dev/null || true
 cp -r ~/dotfiles/btop/* ~/.config/btop/ 2>/dev/null || true
+
+# Wallpapers
+mkdir -p ~/Pictures/Wallpapers
+cp ~/dotfiles/wallpapers/* ~/Pictures/Wallpapers/
 ```
