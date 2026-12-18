@@ -18,6 +18,13 @@ local ipc = "noctalia msg "
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
+    output   = "HDMI-A-1",
+    mode     = "preferred",
+    position = "auto-left",
+    scale    = 1,
+})
+
+hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
@@ -31,7 +38,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "luciole"
 
 
 -------------------
@@ -45,6 +52,7 @@ local fileManager = "dolphin"
 --
 hl.on("hyprland.start", function () 
    hl.exec_cmd("noctalia")
+   hl.exec_cmd("/home/radithya/.local/bin/hypr-restore-oneshot.sh")
 --   hl.exec_cmd("nm-applet")
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 end)
@@ -56,8 +64,11 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME", "Yukino-Yukinoshita")
+hl.env("XCURSOR_SIZE", "36")
+hl.env("HYPRCURSOR_THEME", "Yukino-Yukinoshita")
+hl.env("HYPRCURSOR_SIZE", "36")
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
 
 
 -----------------------
@@ -87,7 +98,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 10,
 
         border_size = 2,
 
@@ -106,25 +117,27 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 14,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+        inactive_opacity = 0.94,
 
         shadow = {
             enabled      = true,
-            range        = 4,
+            range        = 16,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 0x66000000,
         },
 
         blur = {
             enabled        = true,
-            size           = 6,
-            passes         = 3,
-            vibrancy       = 0.1696,
+            size           = 4,
+            passes         = 2,
+            contrast       = 1.0,
+            brightness     = 1.12,
+            vibrancy       = 0.25,
             new_optimizations = true,
             xray           = false,
             popups         = true,
@@ -159,28 +172,27 @@ hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "slidevert" })
+hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "slidevert" })
+hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "slidevert" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
 -- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- "Smart gaps" / "No gaps when only"
--- uncomment all if you wish to use that.
--- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
--- hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
--- hl.window_rule({
---     name  = "no-gaps-wtv1",
---     match = { float = false, workspace = "w[tv1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
--- hl.window_rule({
---     name  = "no-gaps-f1",
---     match = { float = false, workspace = "f[1]" },
---     border_size = 0,
---     rounding    = 0,
--- })
+hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
+hl.workspace_rule({ workspace = "f[1]",   gaps_out = 0, gaps_in = 0 })
+hl.window_rule({
+    name  = "no-gaps-wtv1",
+    match = { float = false, workspace = "w[tv1]" },
+    border_size = 0,
+    rounding    = 0,
+})
+hl.window_rule({
+    name  = "no-gaps-f1",
+    match = { float = false, workspace = "f[1]" },
+    border_size = 0,
+    rounding    = 0,
+})
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
@@ -239,10 +251,12 @@ hl.config({
 
         follow_mouse = 1,
 
+        natural_scroll = false,
+
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll = true,
         },
     },
 })
@@ -318,8 +332,12 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true, descr
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true, description = "Resize Window (Mouse)" })
 
 -- SCREENSHOTS & RECORDING
-hl.bind("PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen pick"), { description = "Screenshot Monitor" })
-hl.bind(mainMod .. " +  PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-region"), { description = "Screenshot Region" })
+hl.bind("PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"), { description = "Screenshot Monitor" })
+hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-region"), { description = "Screenshot Region" })
+hl.bind(mainMod .. " + CTRL + PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-window"), { description = "Screenshot Active Window" })
+hl.bind(mainMod .. " + ALT + PRINT", hl.dsp.exec_cmd(ipc .. "screenshot-annotate"), { description = "Screenshot & Annotate" })
+-- When Alt is held, XKB maps PrtSc (<PRSC>) to Sys_Req (PC_ALT_LEVEL2)
+hl.bind(mainMod .. " + ALT + Sys_Req", hl.dsp.exec_cmd(ipc .. "screenshot-annotate"), { description = "Screenshot & Annotate" })
 
 -- VOLUME & BRIGHTNESS
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"), { locked = true, repeating = true, description = "Volume Up" })
@@ -338,15 +356,18 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd(ipc .. "media previous"), { locked = t
 -- NOCTALIA PANELS
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"), { description = "Toggle Control Center" })
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"), { description = "Toggle Wallpaper Picker" })
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(ipc .. "settings-toggle"), { description = "Toggle Noctalia Settings" })
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"), { description = "Window Switcher" })
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"), { description = "Toggle Clipboard" })
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(ipc .. "notification-dnd-toggle"), { description = "Toggle Do Not Disturb" })
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd(ipc .. "nightlight-toggle"), { description = "Toggle Night Light" })
+hl.bind(mainMod .. " + SHIFT + I", hl.dsp.exec_cmd(ipc .. "caffeine-toggle"), { description = "Toggle Caffeine (Idle Inhibitor)" })
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(ipc .. "theme-mode-toggle"), { description = "Toggle Dark/Light Mode" })
 hl.bind(mainMod .. " + F1", hl.dsp.exec_cmd(ipc .. "panel-toggle kenn/keybind-cheatsheet:cheatsheet"), { description = "Keybind Cheatsheet" })
 
 -- SESSION
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(ipc .. "session lock"), { description = "Lock Screen" })
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), { description = "Exit Hyprland" })
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(ipc .. "panel-toggle session"), { description = "Toggle Session Panel" })
 
 
 --------------------------------
@@ -387,6 +408,22 @@ hl.window_rule({
     name  = "noctalia-settings-glass",
     match = { class = "dev.noctalia.Noctalia" },
     opacity = "0.85 0.75",
+})
+
+-- Dolphin translucent frosted glass
+hl.window_rule({
+    name    = "dolphin-glass",
+    match   = { class = "^(org\\.kde\\.dolphin)$" },
+    opacity = "0.88 0.80",
+})
+
+-- Frosted-glass blur for card-style Noctalia desktop widgets & notification toasts
+-- (excludes sticker, audio_visualizer, clearclock, and wallpaper_depth)
+hl.layer_rule({
+    name         = "noctalia-desktop-cards-blur",
+    match        = { namespace = "^(noctalia-desktop-widget-(weather|media_player|clock)-.*|noctalia-notification)$" },
+    blur         = true,
+    ignore_alpha = 0.2,
 })
 
 -- Layer rules also return a handle.

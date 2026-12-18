@@ -1,0 +1,23 @@
+[desktop_widgets]
+enabled = true
+schema_version = 2
+widget_order = ["audio_top"]
+
+[desktop_widgets.widget.audio_top]
+type       = "audio_visualizer"
+output     = "eDP-1"
+cx         = 960.0
+cy         = 62.0      # bar tinggi 25px -> bentang 27..97
+box_width  = 1920.0
+box_height = 70.0
+rotation   = 0.0
+flip_y     = true      # bar menjuntai ke bawah dari bar
+
+[desktop_widgets.widget.audio_top.settings]
+bands          = 64
+mirrored       = true
+centered       = false
+show_when_idle = true
+color_1        = "primary"
+color_2        = "secondary"
+background     = false

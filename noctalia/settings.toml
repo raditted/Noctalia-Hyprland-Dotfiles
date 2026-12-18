@@ -1,90 +1,543 @@
-config_version = 8
+config_version = 20
+
+[audio]
+colorize_icons = true
+sound_theme = "ocean"
 
 [bar.default]
-background_opacity = 0.79999998211860657
-center = [ "clock", "date" ]
-contact_shadow = true
+background_opacity = 0.10000000000000001
+border_width = 0.0
+capsule_border_width = 0.0
+capsule_fill = "primary_container"
+capsule_foreground = "on_primary_container"
+capsule_opacity = 0.56000000000000005
+capsule_radius = 8
+center = [ "group:g2" ]
+compositor_blur = true
+contact_shadow = false
+end = [ "group:g_tray", "group:g1", "group:g3", "group:g_notif" ]
+font_scale = 0.88
+font_weight = 500
+margin_edge = 0
 margin_ends = 0
-padding = 20
+padding = 14
 radius = 0
 shadow = false
-start = [ "launcher", "wallpaper", "workspaces", "cpu", "ram", "temp", "network_rx", "network_tx" ]
-thickness = 30
-widget_spacing = 15
+start = [ "group:g_left", "group:g_media", "group:g_cat" ]
+thickness = 28
+widget_spacing = 8
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "primary_container"
+    foreground = "on_primary_container"
+    id = "g_left"
+    members = [ "custom_button_2", "battery" ]
+    opacity = 0.56000000000000005
+    padding = 10.0
+    radius = 8.0
+    widget_spacing = 10
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "primary_container"
+    foreground = "on_primary_container"
+    id = "g_media"
+    members = [ "media" ]
+    opacity = 0.56000000000000005
+    padding = 10.0
+    radius = 8.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "primary_container"
+    foreground = "on_primary_container"
+    id = "g_cat"
+    members = [ "dotnetrob/cat:cat" ]
+    opacity = 0.56000000000000005
+    padding = 10.0
+    radius = 8.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "primary_container"
+    id = "g2"
+    members = [ "workspaces" ]
+    opacity = 0.69999999999999996
+    padding = 10.0
+    radius = 8.0
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "primary_container"
+    foreground = "on_primary_container"
+    id = "g_tray"
+    members = [ "clipboard", "tray" ]
+    opacity = 0.56000000000000005
+    padding = 8.0
+    radius = 8.0
+    widget_spacing = 8
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "primary_container"
+    foreground = "on_primary_container"
+    id = "g1"
+    members = [ "network", "bluetooth", "volume", "brightness", "control-center" ]
+    opacity = 0.56000000000000005
+    padding = 10.0
+    radius = 8.0
+    widget_spacing = 12
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "primary_container"
+    foreground = "on_primary_container"
+    id = "g3"
+    members = [ "clock", "date" ]
+    opacity = 0.56000000000000005
+    padding = 10.0
+    radius = 8.0
+    widget_spacing = 8
+
+    [[bar.default.capsule_group]]
+    accordion = false
+    accordion_direction = "end"
+    border_width = 0.0
+    enabled = true
+    fill = "primary_container"
+    foreground = "on_primary_container"
+    id = "g_notif"
+    members = [ "notifications", "session" ]
+    opacity = 0.56000000000000005
+    padding = 8.0
+    radius = 8.0
+    widget_spacing = 8
 
 [battery]
 warning_threshold = 20
 
-[dock]
-background_opacity = 0.31999999284744263
+[brightness]
+sync_all_monitors = true
+
+[desktop_widgets]
 enabled = true
-icon_size = 36
+schema_version = 2
+widget_order = [ "audio_top", "desktop-widget-clearclock", "desktop-widget-0000000000000006", "desktop-widget-0000000000000004" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.audio_top]
+    box_height = 80
+    box_width = 896
+    cx = 960
+    cy = 68
+    enabled = true
+    flip_x = true
+    flip_y = true
+    output = "eDP-1"
+    placement_height = 1080
+    placement_width = 1920
+    rotation = 0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.audio_top.settings]
+        background = false
+        bands = 70
+        centered = false
+        color_1 = "primary"
+        color_2 = "tertiary"
+        mirrored = true
+        reversed = false
+        show_wave = false
+        show_when_idle = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 256
+    box_width = 192
+    cx = 1808
+    cy = 204
+    enabled = true
+    output = "eDP-1"
+    placement_height = 1080
+    placement_width = 1920
+    rotation = 0
+    type = "media_player"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background_color = "primary_container"
+        background_opacity = 0.41999999999999998
+        background_padding = 14
+        background_radius = 16
+        color = "on_primary_container"
+        font_family = "Red Hat Text"
+        hide_when_no_media = false
+        layout = "vertical"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 64
+    box_width = 192
+    cx = 1808
+    cy = 380
+    enabled = true
+    output = "eDP-1"
+    placement_height = 1080
+    placement_width = 1920
+    rotation = 0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        background = true
+        background_color = "primary_container"
+        background_opacity = 0.41999999999999998
+        background_padding = 10
+        background_radius = 16
+        color = "on_primary_container"
+        font_family = "Red Hat Text"
+        shadow = true
+        show_forecast = false
+
+    [desktop_widgets.widget.desktop-widget-clearclock]
+    box_height = 320
+    box_width = 576
+    cx = 1232
+    cy = 268
+    enabled = true
+    output = "eDP-1"
+    placement_height = 1080
+    placement_width = 1920
+    rotation = 0
+    type = "nirusaki/clearclock:desktop"
+
+        [desktop_widgets.widget.desktop-widget-clearclock.settings]
+        adaptiveColors = true
+        adaptiveGradients = false
+        background = false
+        clockBoldText = true
+        clockFontSize = 180
+        clockShowSeconds = false
+        clockUse24hFormat = true
+        dateBoldText = true
+        dateFontSize = 21
+        dateGap = -22
+        dayBoldText = false
+        fontGlassStrength = 0
+        frostedFont = false
+        frostedGlass = false
+        renderInstance = "desktop-widget-clearclock"
+        showDateDisplay = true
+        showDayDisplay = true
+
+[dock]
+background_opacity = 0.25
+border = "outline_variant"
+border_width = 0.0
+colorize_icons = true
+compositor_blur = true
+enabled = true
+icon_size = 38
+inactive_opacity = 1.0
+launcher_position = "end"
 layer = "overlay"
-monitors = [ "eDP-1", "HDMI-A-1" ]
-radius = 19
+magnification = true
+magnification_scale = 1.3500000000000001
+margin_edge = 0
+pinned = [
+    "kitty",
+    "dev.noctalia.luciole",
+    "brave-origin",
+    "org.telegram.desktop",
+    "com.discordapp.Discord",
+    "com.spotify.Client"
+]
+radius = 18
+reserve_space = false
 shadow = false
 show_dots = true
 show_running = false
+smart_auto_hide = true
+
+    [dock.monitor.HDMI-A-1]
+    enabled = true
+
+    [dock.monitor.eDP-1]
+    enabled = true
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 2.0
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+blur_intensity = 0.65000000000000002
+tint_intensity = 0.17999999999999999
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@eDP-1" ]
+widget_order = [
+    "lockscreen-clock@HDMI-A-1",
+    "lockscreen-date@HDMI-A-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-media@HDMI-A-1",
+    "lockscreen-clock@eDP-1",
+    "lockscreen-date@eDP-1",
+    "lockscreen-weather@eDP-1",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-media@eDP-1"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-    box_height = 196.0
-    box_width = 810.0
+    [lockscreen_widgets.widget."lockscreen-clock@HDMI-A-1"]
+    box_height = 128.0
+    box_width = 416.0
     cx = 683.0
-    cy = 586.0
+    cy = 144.0
     output = "HDMI-A-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget."lockscreen-clock@HDMI-A-1".settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "on_primary_container"
+        font_family = "Red Hat Display"
+        format = "{:%H:%M}"
+        shadow = true
+
+    [lockscreen_widgets.widget."lockscreen-clock@eDP-1"]
+    box_height = 160.0
+    box_width = 480.0
+    cx = 960.0
+    cy = 224.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget."lockscreen-clock@eDP-1".settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "on_primary_container"
+        font_family = "Red Hat Display"
+        format = "{:%H:%M}"
+        shadow = true
+
+    [lockscreen_widgets.widget."lockscreen-date@HDMI-A-1"]
+    box_height = 48.0
+    box_width = 512.0
+    cx = 683.0
+    cy = 232.0
+    output = "HDMI-A-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget."lockscreen-date@HDMI-A-1".settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "primary"
+        font_family = "Red Hat Text"
+        format = "{:%A, %d %B %Y}"
+        shadow = true
+
+    [lockscreen_widgets.widget."lockscreen-date@eDP-1"]
+    box_height = 48.0
+    box_width = 576.0
+    cx = 960.0
+    cy = 328.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget."lockscreen-date@eDP-1".settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        color = "primary"
+        font_family = "Red Hat Text"
+        format = "{:%A, %d %B %Y}"
+        shadow = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 192.0
+    box_width = 480.0
+    cx = 683.0
+    cy = 432.0
+    output = "HDMI-A-1"
+    placement_height = 768.0
+    placement_width = 1366.0
     rotation = 0.0
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
-        background_color = "surface_variant"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
+        background_color = "primary_container"
+        background_opacity = 0.45000000000000001
+        background_radius = 20.0
+        center_password_text = true
+        input_opacity = 0.71999999999999997
+        input_radius = 12.0
+        layout = "compact"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
-        show_media = true
+        show_media = false
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
-        show_weather = true
+        show_weather = false
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 640.0
-    cy = 538.0
+    box_height = 70.0
+    box_width = 512.0
+    cx = 960.0
+    cy = 592.0
     output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
+        background_color = "primary_container"
+        background_opacity = 0.45000000000000001
+        background_radius = 20.0
+        center_password_text = true
+        input_opacity = 0.71999999999999997
+        input_radius = 12.0
+        layout = "compact"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
-        show_media = true
+        show_media = false
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
-        show_weather = true
+        show_weather = false
+
+    [lockscreen_widgets.widget."lockscreen-media@HDMI-A-1"]
+    box_height = 112.0
+    box_width = 480.0
+    cx = 683.0
+    cy = 608.0
+    output = "HDMI-A-1"
+    placement_height = 768.0
+    placement_width = 1366.0
+    rotation = 0.0
+    type = "media_player"
+
+        [lockscreen_widgets.widget."lockscreen-media@HDMI-A-1".settings]
+        background_color = "primary_container"
+        background_opacity = 0.41999999999999998
+        background_padding = 12
+        background_radius = 18
+        color = "on_primary_container"
+        font_family = "Red Hat Text"
+        hide_when_no_media = true
+        layout = "horizontal"
+
+    [lockscreen_widgets.widget."lockscreen-media@eDP-1"]
+    box_height = 112.0
+    box_width = 512.0
+    cx = 960.0
+    cy = 816.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "media_player"
+
+        [lockscreen_widgets.widget."lockscreen-media@eDP-1".settings]
+        background_color = "primary_container"
+        background_opacity = 0.41999999999999998
+        background_padding = 12
+        background_radius = 18
+        color = "on_primary_container"
+        font_family = "Red Hat Text"
+        hide_when_no_media = true
+        layout = "horizontal"
+
+    [lockscreen_widgets.widget."lockscreen-weather@eDP-1"]
+    box_height = 64.0
+    box_width = 192.0
+    cx = 960.0
+    cy = 400.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget."lockscreen-weather@eDP-1".settings]
+        background = true
+        background_color = "primary_container"
+        background_opacity = 0.41999999999999998
+        background_padding = 10
+        background_radius = 16
+        color = "on_primary_container"
+        font_family = "Red Hat Text"
+        shadow = true
+        show_forecast = false
+
+[notification]
+background_opacity = 0.5
+border = false
+border_width = 0.0
+colorize_icons = true
 
 [osd]
 background_opacity = 0.99999997764825821
@@ -93,46 +546,259 @@ background_opacity = 0.99999997764825821
 compositor = "hyprland"
 
 [plugins]
-enabled = [ "kenn/keybind-cheatsheet" ]
+enabled = [
+    "kenn/keybind-cheatsheet",
+    "noctalia/wallpaper_depth",
+    "nirusaki/clearclock",
+    "dotnetrob/cat",
+    "hakanct/saved-desktop-widgets"
+]
 
-[shell.launcher]
-app_grid = true
-compact = true
+[shell]
+app_icon_color = "primary"
+button_borders = false
+card_borders = false
+corner_radius_scale = 1.1000000000000001
+font_family = "Red Hat Text"
+polkit_agent = true
+polkit_colorize_icons = true
+screen_time_colorize_icons = true
+settings_window_translucent = true
 
-[shell.panel]
-clipboard_placement = "attached"
-follow_focus = true
-launcher_placement = "floating"
-open_near_click_clipboard = true
-open_near_click_launcher = true
-open_near_click_session = true
-open_near_click_wallpaper = true
-session_placement = "floating"
-transparency_mode = "glass"
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.launcher]
+    app_grid = true
+    category_icons_only = true
+    colorize_icons = true
+    compact = true
+    width = 560
+
+    [shell.panel]
+    border_color = "primary_container"
+    follow_focus = true
+    launcher_position = "center_left"
+    list_item_background = true
+    open_near_click_clipboard = true
+    open_near_click_launcher = true
+    open_near_click_session = true
+    open_near_click_wallpaper = true
+    session_placement = "floating"
+    transparency_mode = "glass"
+    wallpaper_position = "top_center"
+    wallpaper_show_names = false
+
+    [shell.screenshot]
+    confirm_region = true
+    remember_last_region = true
+
+    [shell.session]
+    grid = true
+    grid_columns = 4
+    show_shortcuts = true
+
+        [[shell.session.actions]]
+        action = "lock"
+        command = ""
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = ""
+        label = ""
+        lockscreen_shortcut = ""
+        shortcut = "1"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "logout"
+        command = ""
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = ""
+        label = ""
+        lockscreen_shortcut = ""
+        shortcut = "2"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        command = ""
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = ""
+        label = ""
+        lockscreen_shortcut = ""
+        shortcut = "3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        command = ""
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = ""
+        label = ""
+        lockscreen_shortcut = ""
+        shortcut = "4"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        command = ""
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = ""
+        label = ""
+        lockscreen_shortcut = ""
+        shortcut = "5"
+        variant = "destructive"
+
+        [[shell.session.actions]]
+        action = "command"
+        command = "/home/radithya/.local/bin/hypr-save-power.sh reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "restore"
+        label = "Save & Reboot"
+        lockscreen_shortcut = ""
+        shortcut = "6"
+        variant = "primary"
+
+        [[shell.session.actions]]
+        action = "command"
+        command = "/home/radithya/.local/bin/hypr-save-power.sh poweroff"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "device-floppy"
+        label = "Save & Shut Down"
+        lockscreen_shortcut = ""
+        shortcut = "7"
+        variant = "secondary"
+
+    [shell.window_switcher]
+    colorize_icons = true
 
 [theme]
+builtin = "Catppuccin"
+community_palette = "Oxocarbon"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "soft"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "qt" ]
+    builtin_ids = [ "hyprland", "kcolorscheme" ]
     community_ids = [ "antigravity", "discord" ]
 
 [wallpaper]
+directory = "/home/radithya/Pictures/Wallpapers"
+edge_smoothness = 0.30999999307096004
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/radithya/Pictures/Wallpapers/kita.png"
+    path = "/home/radithya/Pictures/Wallpapers/1351102.jpeg"
 
     [wallpaper.last]
-    path = "/home/radithya/Pictures/Wallpapers/kita.png"
+    path = "/home/radithya/Pictures/Wallpapers/1351102.jpeg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/radithya/Pictures/Wallpapers/kita.png"
+    path = "/home/radithya/Pictures/Wallpapers/kita-1.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/radithya/Pictures/Wallpapers/kita.png"
+    path = "/home/radithya/Pictures/Wallpapers/1351102.jpeg"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/radithya/Pictures/Wallpapers/kita-1.png"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "/home/radithya/Pictures/Wallpapers/1351102.jpeg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-tonal-spot"
+
+[widget.active_window]
+colorize_icons = true
+
+[widget.audio_visualizer]
+bands = 30
+color_2 = "secondary"
+scale = 1.5
+show_when_idle = true
+width = 100
+
+[widget.brightness]
+show_label = false
 
 [widget.clock]
-format = "{:%H:%M:%S}"
+format = "{:%H:%M}"
+
+[widget.control-center]
+enabled = false
+
+[widget.custom_button_2]
+custom_image = "/home/radithya/.config/noctalia/icons/fedora-symbolic.svg"
+custom_image_colorize = true
+type = "custom_button"
+
+    [widget.custom_button_2.actions]
+    left = "exec fastfetch"
+    right = "exec bash Projekt/auto-presensi/linux/run.sh"
+
+[widget."dotnetrob/cat:cat"]
+cat_size = 20
+type = "dotnetrob/cat:cat"
+
+[widget.launcher]
+enabled = false
+
+[widget.media]
+max_length = 180.0
+
+[widget.network]
+show_label = false
+
+[widget.network_rx]
+enabled = false
+
+[widget.network_tx]
+enabled = false
+
+[widget.ram]
+enabled = false
+
+[widget.session]
+enabled = false
+
+[widget.spacer_2]
+length = 40
+type = "spacer"
+
+[widget.spacer_3]
+type = "spacer"
+
+[widget.taskbar]
+colorize_icons = true
+
+[widget.temp]
+enabled = false
+
+[widget.tray]
+colorize_icons = true
+
+[widget.volume]
+show_label = false
+
+[widget.wallpaper]
+enabled = false
+
+[widget.workspaces]
+anchor = true
+colorize_icons = true
+focused_color = "primary"
+focused_output_only = true
+monitors = [ "*" ]
+occupied_color = "on_primary_container"
+style = "minimal"
+urgent_color = "error"

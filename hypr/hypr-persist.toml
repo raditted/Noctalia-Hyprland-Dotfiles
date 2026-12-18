@@ -1,0 +1,28 @@
+# hypr-persist configuration — one-shot dual-boot session restore
+
+[general]
+save_interval = 120
+session_dir = "~/.local/share/hypr-persist"
+
+# Disabled by default so normal login/reboot/shutdown stays clean.
+# Restores only when triggered by hypr-restore-oneshot.sh via Save & Reboot / Save & Shut Down.
+restore_on_start = false
+
+settle_delay = 10
+max_preexisting_windows = 3
+notify = true
+per_window_launch = true
+restore_geometry = true
+restore_layout = true
+
+[rules]
+exclude = [
+    "^xdg-desktop-portal.*",
+    "^org\\.kde\\.polkit.*",
+    "^hyprpolkitagent$",
+    "^xwaylandvideobridge$",
+]
+
+[overrides]
+# Add manual overrides here if any custom app fails auto-resolution:
+# "some.class" = "launch-command"
